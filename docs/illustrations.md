@@ -30,3 +30,20 @@
 第03回p29へ[5つの学習行為](../lectures/assets/illustrations/learning-five-actions.png)を1枚追加しました。実Opus 5.5の既存設計とCodex向け指示を使い、Codexの組み込み画像生成で生成・編集し、原寸画像と完成PDFの独立レビューに合格しています。本文・数値・コードを画像だけに移していません。[工程と挿入条件](lesson03-image-brief.md)を参照してください。
 
 新しい画像のSHA-256は `b50416152a50471accb16eca2d0472eacd5fd103648ee45623c53d5e5abe9683` です。前節の3画像も無変更で保持し、公開検査は4画像のパスとSHAを個別に照合します。
+
+## 第11〜15回（方針転換後）の解説図
+
+第11〜15回の解説図10枚は、`scripts/figures_pivot.py` が SVG（`lectures/assets/figures-src/`）を書き、`node scripts/render-figures.mjs` がスライドと同じフォント（Noto Sans JP / JetBrains Mono）で PNG にします。図中の木・式・数値は各回のスライドと例に合わせて手で決めているため、例を変えたら生成スクリプトも直し、再生成して表示を確認してから、下の SHA-256 と公開検査の値を更新してください。
+
+| ファイル | SHA-256 |
+| --- | --- |
+| `11-flow-map.png` | `93afdbb65fac4c6e67f2464c35f62ecdb3d3580565eaa02162690a08ec86bb0f` |
+| `11-tree-terms.png` | `7dafedc7c5962ce79be80e404e1210a439c5b609aff2f82957d56aaef42da3e2` |
+| `11-dfs-vs-bfs.png` | `8b75c51b9245ac908aae4c3dbbf1a300f38ce3b8c9353640cbb0f402799a5c29` |
+| `12-stack-vs-queue.png` | `df1fb43f0bf2070efbd8da6db3a371b0d1c15ef7d45564079fa931dff3b29693` |
+| `12-recursion-count.png` | `fbd95001ff1b0acc06ec10fd932ae7e13dd22323d94f3cf2f6a5f6e75ab4c8b9` |
+| `13-parse-stack.png` | `817f7f1297874c0c1bc905c86b2f2aa88f8c2b0d1efb219886b04ab1576d8628` |
+| `13-eval-postorder.png` | `0d0d0e12478719cc7aa57e0a296575561fef021dc75716aa1293c260ba3dbe81` |
+| `14-env-chain.png` | `b8b274cf7a4aeece6bf5eabd7a7c0cd5f7a8cd580020e298d080c96370439125` |
+| `14-if-one-branch.png` | `1c0a144a7fc71c0309291f7ba600b66c9792b192b7ac8c1c4a97b2c246e714f7` |
+| `15-interpreter-map.png` | `cd2a86d2c5ab822c3123cafc6674ce1734112123752c02b7725534f32950a6ec` |

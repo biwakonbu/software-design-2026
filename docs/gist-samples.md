@@ -238,6 +238,8 @@ buggy: None corrected: 0
 
 ## 第10〜11回：環境・クロージャ・複数式
 
+> 第11回の部分は、方針転換前の旧第11回（発展資料）のreferenceです。現在の第11回は、木と探索からLispまでの流れを説明し直す補強回です。
+
 [検証済み公開Gist](https://gist.github.com/biwakonbu/f66824f69d4b2dd127e19d0c3cea8866)。本人所有・public、保存後の全3ファイルSHAをreadbackしました。Python3.12.13/3.14.7で5テスト、fact0〜7と364整数リストの独立期待値、保存環境/parent、正常・境界・失敗のscript/REPL/CLIを照合しました。READMEの実行例はstdout100/8・stderr空・終了0です。実Opus5.5の公開前レビュー合格（42,994ms）、参考ページの実PDFリンク差分レビュー合格（35,371ms）。公開済み自作の第11回referenceはbyte一致で、第10/11回を一つのセットにまとめました。有限範囲・数値/再帰・STAGE11制約を明記し、既存非公開Gist、未公開資料、学生情報、教員専用解答を転載していません。
 
 | ファイル | SHA-256 |

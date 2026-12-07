@@ -4,12 +4,12 @@
 
 情報システム学科3年生向け、選択2単位の授業教材です。2026年度シラバスに沿う第2〜15回の14回分を収録しています。第1回ガイダンスは実施済みとして、環境準備から接続します。
 
-Pythonの基礎から始め、データ構造とアルゴリズム、グラフによる問題のモデル化へ進みます。後半は電卓とLispで小さな言語処理系を作り、最後にLispで書いた評価器とREPLをPython host上で動かします。読取や入出力などはhostに残し、式の意味を決める核心をLispで書きます。生成AIは学習相手として使い、結果を予測し、自分の言葉で説明し、実行して確かめます。
+Pythonの基礎から始め、データ構造とアルゴリズム、グラフによる問題のモデル化へ進みます。後半は電卓で式を木にして計算し、スタック・キュー・木・グラフを演習で固め直してから、Pythonで小さなLispインタプリタを作ります。第11回から方針を変え、到達点をLispインタプリタの完成までとしました。セルフホスティング（Lispで書いたLisp評価器）は[発展資料](#発展資料旧第1115回のセルフホスティング)に移しています。生成AIは学習相手として使い、結果を予測し、自分の言葉で説明し、実行して確かめます。
 
 |入口|内容|
 |---|---|
-|[PDF一覧](docs/pdf-manifest.json)|各回のスライドPDF14冊、学生向け演習冊子、教師用補足の全16冊・640ページ|
-|[演習冊子](output/pdf/student-workbook.pdf)|学生向けの自習演習（A4・64ページ）|
+|[PDF一覧](docs/pdf-manifest.json)|各回のスライドPDF14冊、学生向け演習冊子、教師用補足|
+|[演習冊子](output/pdf/student-workbook.pdf)|学生向けの自習演習（A4）|
 |[検証済みGist](docs/gist-samples.md)|第03〜11回から選んだ公開学習サンプル6件と、その検証結果|
 |[examples](examples/)|各回で単独に動く段階別referenceとstarter|
 
@@ -21,10 +21,11 @@ Pythonの基礎から始め、データ構造とアルゴリズム、グラフ�
 |---|---|---|---|
 |1 基礎|02–03|Pythonの基礎、AI時代の学習と開発|入力・途中の状態・出力を順に追う。期待値は実装の出力から写さず、仕様と手計算から決める|
 |2 データ構造とグラフ|04–07|データ構造とアルゴリズム、グラフによる問題のモデル化、実装と提出の演習、講評|入力が2倍のときの回数の増え方（時間の測定ではない）と二分探索の前提。BFSのparentと移動数 `len(path) - 1`。DFSとBFSを区別できるテスト|
-|3 電卓からLispへ|08–11|電卓の解析と実行、LispのREPLと四則、変数と関数定義、スクリプトと準備|文字列がトークン・木・値14へ変わる流れと、止まる段階。defineと環境。closureが定義時の環境を保持すること（第10回の図ではC5がE5を参照）。スクリプトの複数の式が大域環境Gを共有すること|
-|4 Lispで書く評価器|12–15|Lispで書く評価器、理解確認と討論、Lisp製評価器とREPL、処理系の講評・総括|第12回は、自己評価される値だけを扱うstarterにquote、算術適用の順で加える（対象環境は空）。第14回で名前・関数・closure・REPLへ進む。大域で定義したfactのclosureはGのコピーではなくGへの参照を保存し、`(fact 4)` は24になる。講評では、1つの動作を実行ログ・受入例・環境図・コードで裏付ける|
+|3 電卓|08–10|電卓の字句・構文・意味解析|文字列がトークン・木・値14へ変わる流れと、止まる段階。第09・10回のLisp教材は、第13回以降の予習・参考資料として使える|
+|4 データ構造の補強|11–12|木と探索からLispへ（データ構造・木・探索・Lispまでの流れを一本で説明し直す）、データ構造の基礎体力（演習・提出）|式の木を子から計算する（帰りがけ順）。スタックでかっこを対応させる。キューでBFSを進める。`check.py` の必須10問と、手で追った記録|
+|5 Lispインタプリタ|13–15|読取と四則、変数・print・if・while、最終課題と総括|`(+ 1 (* 2 3))` を、スタックで入れ子のリストにし、再帰で7にする。変数表はdict、関数呼出しの環境は外側への矢印でつながる。最終課題のチェック式|
 
-第14回の評価器とREPLはPython host上で動きます。式の意味を決める評価はLisp側で行い、読取・primitive・入出力・guardはhostが担います。Pythonから独立したネイティブbootstrapは到達範囲に含みません。
+第13〜15回は、学生が1つのファイル `mylisp.py` を育てて、Pythonで動くLispインタプリタを完成させます。Lispで書いたLisp評価器（セルフホスティング）は到達範囲に含みません。
 
 ## 配布資料
 
@@ -39,17 +40,17 @@ Pythonの基礎から始め、データ構造とアルゴリズム、グラフ�
 |08|電卓の解析と実行|[原稿](lectures/08.md)|[PDF](output/pdf/08-calculator.pdf)|[演習](exercises/08.md)|
 |09|LispのREPLと四則|[原稿](lectures/09.md)|[PDF](output/pdf/09-lisp-arithmetic.pdf)|[演習](exercises/09.md)|
 |10|変数と関数定義|[原稿](lectures/10.md)|[PDF](output/pdf/10-lisp-functions.pdf)|[演習](exercises/10.md)|
-|11|スクリプトと準備|[原稿](lectures/11.md)|[PDF](output/pdf/11-lisp-scripts.pdf)|[演習](exercises/11.md)|
-|12|Lispで書く評価器|[原稿](lectures/12.md)|[PDF](output/pdf/12-meta-evaluator.pdf)|[演習](exercises/12.md)|
-|13|理解確認と討論|[原稿](lectures/13.md)|[PDF](output/pdf/13-language-review.pdf)|[演習](exercises/13.md)|
-|14|Lisp製評価器とREPL|[原稿](lectures/14.md)|[PDF](output/pdf/14-selfhosting.pdf)|[演習](exercises/14.md)|
-|15|処理系の講評・総括|[原稿](lectures/15.md)|[PDF](output/pdf/15-showcase.pdf)|[演習](exercises/15.md)|
+|11|木と探索からLispへ|[原稿](lectures/11.md)|[PDF](output/pdf/11-tree-calculator.pdf)|[演習](exercises/11.md)|
+|12|データ構造の基礎体力（演習）|[原稿](lectures/12.md)|[PDF](output/pdf/12-data-structures.pdf)|[演習](exercises/12.md)|
+|13|Lispを作る1 読取と四則|[原稿](lectures/13.md)|[PDF](output/pdf/13-lisp-reader.pdf)|[演習](exercises/13.md)|
+|14|Lispを作る2 変数・print・if・while|[原稿](lectures/14.md)|[PDF](output/pdf/14-lisp-interpreter.pdf)|[演習](exercises/14.md)|
+|15|最終課題の仕上げと総括|[原稿](lectures/15.md)|[PDF](output/pdf/15-lisp-final.pdf)|[演習](exercises/15.md)|
 
 [学生向け演習冊子（A4）](output/pdf/student-workbook.pdf)と[教師用補足・公開解説（A4）](output/pdf/instructor-notes.pdf)もあります。教師用のMarkdownは[instructor/](instructor/)です。解説・referenceは学習のために公開した例であり、実際の学生回答や採点結果を含みません。
 
 第2回は62ページの自習用教材です。変数と値、条件分岐、反復、リストと辞書、関数とreturn、スコープ、例外を、入力・途中の状態・出力の順に追います。編集可能な図、誤りと修正の比較、理由付きの確認問題を含み、提出の案内は末尾の付録にまとめています。[第2回の概念デモ](examples/02-basics/README.md)は12ケースを個別に実行できます。
 
-第4・8・10・11・12・14回も、入力・途中状態・戻り値の接続を補い、確認問題の後に理由付き解答を置いています。第12回の最小評価器から第14回の名前・関数・REPLへ進む経路を示し、完成参照で観察したことと自作部分を区別して学べます。
+第11〜15回は、スタック・キュー・木・グラフを「手で追う表」と箱と矢印の図で説明し直しています。第12回の演習と第13〜15回のLisp実装には、合否と違った箇所を日本語で表示する自己チェック `check.py` があります。
 
 ## 図で見る授業の例
 
@@ -107,27 +108,42 @@ node scripts/export-workbooks.mjs
 
 [examples/](examples/)の各フォルダは単独で動く段階別referenceです。後の回のファイルへ依存せず、前段階の動作を保って拡張できます。各READMEの仕様・入口・starterの変更場所を確認してください。
 
-第10回には、クロージャが保持する環境と再帰の戻り順を観察する[実行追跡](examples/10-lisp-functions/README.md#環境寿命と再帰を観察する補足)があります。第14回には、最小評価器・名前・関数・REPLを順に確かめる[チェックポイント](examples/14-selfhosting/README.md#完成評価器で確かめる段階チェックポイント)があります。先に結果を予測し、実行後に講義の途中状態と照合して復習できます。
-
-```sh
-python3 examples/10-lisp-functions/learning_trace.py closure
-python3 examples/14-selfhosting/checkpoints.py all
-```
+第10回には、クロージャが保持する環境と再帰の戻り順を観察する[実行追跡](examples/10-lisp-functions/README.md#環境寿命と再帰を観察する補足)があります。
 
 - 第06回は、同一点・隣接点で動く未完成の経路starterと、公開referenceを分けています。
-- 第09〜15回のstarterは、完成処理系にsquareを追加した実行可能な拡張の入口です。TODO穴埋めではなく、仕様を変えてテストする演習です。
-- 第12回以降には、自己評価される値から始めるLisp製評価器のstarterがあります。
-- 第14回はLispで書いた評価器とREPLをPython host上で動かします。字句・構文の読取や入出力などのhost支援を残し、式の意味を決める核心をLispで実装します。Pythonを除去したネイティブbootstrapは到達範囲に含みません。
+- 第12回の [examples/12-data-structures](examples/12-data-structures/README.md) は、TODOを書き換える演習ファイル `ds12.py` と、自己チェック `check.py` です。
+- 第13〜15回の [examples/13-lisp-reader](examples/13-lisp-reader/README.md) の `mylisp.py` を、学生が3回かけて完成させます。`check.py --stage 13|14|14+|final` で段階ごとに確かめます。
 
 ```sh
-python3 examples/14-selfhosting/lisp.py --meta --eval '((lambda (x) (+ x 1)) 4)'
+cp -r examples/12-data-structures work12 && cd work12 && python3 check.py
+cp -r examples/13-lisp-reader mylisp && cd mylisp && python3 check.py --stage 13
+```
+
+演習の模範解答と詳しい解説は、提出期限の後に公開します。
+
+### 発展資料：旧第11〜15回のセルフホスティング
+
+方針転換の前に用意した、Lispで書いたLisp評価器とREPL（セルフホスティング）の教材です。授業の到達範囲には含みません。Lispインタプリタを完成させた後に、興味がある人向けの発展として残しています。
+
+|旧回|内容|コード|旧PDF|
+|---|---|---|---|
+|旧11|スクリプトと準備|[examples/11-lisp-scripts](examples/11-lisp-scripts/README.md)|[PDF](output/pdf/advanced-selfhosting/11-lisp-scripts.pdf)|
+|旧12|Lispで書く評価器|[examples/12-meta-evaluator](examples/12-meta-evaluator/README.md)|[PDF](output/pdf/advanced-selfhosting/12-meta-evaluator.pdf)|
+|旧13|理解確認と討論|[examples/13-language-review](examples/13-language-review/README.md)|[PDF](output/pdf/advanced-selfhosting/13-language-review.pdf)|
+|旧14|Lisp製評価器とREPL|[examples/14-selfhosting](examples/14-selfhosting/README.md)|[PDF](output/pdf/advanced-selfhosting/14-selfhosting.pdf)|
+|旧15|処理系の講評・総括|[examples/15-showcase](examples/15-showcase/README.md)|[PDF](output/pdf/advanced-selfhosting/15-showcase.pdf)|
+
+旧PDFの原稿は、git の履歴（commit bad244a 以前の `lectures/11.md`〜`15.md`）にあります。
+
+```sh
 python3 examples/14-selfhosting/lisp.py --selfhost-repl
+python3 examples/14-selfhosting/checkpoints.py all
 python3 examples/15-showcase/check_compatibility.py
 ```
 
 ## シラバスとの対応と授業での扱い
 
-[カリキュラム対応表](docs/curriculum.md)に各回の到達点・演習・検証・過年度との対比を記載しています。第06回は授業内の実装・提出、第07回は講評と質疑、第13回は理解確認の討論、第15回は講評・総括を中心にします。評価はシラバスの**知識・理解100%、演習課題100%**に従います。
+[カリキュラム対応表](docs/curriculum.md)に各回の到達点・演習・検証・過年度との対比を記載しています。第06回は授業内の実装・提出、第07回は講評と質疑、第12回はデータ構造の演習と提出、第15回は最終課題の仕上げと総括を中心にします。評価はシラバスの**知識・理解100%、演習課題100%**に従います。
 
 生成AIは学習と開発の両方で利用を推奨します。目的、採用判断、検証、振り返りを残し、AIが提案した部分も説明できることを目指します。予習・復習は授業時間と同程度を想定します。
 

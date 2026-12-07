@@ -1,98 +1,98 @@
 [
   {
     "file": "output/pdf/02-python-basics.pdf",
-    "pages": 62,
-    "size_bytes": 2263290,
-    "sha256": "7c0373c412d164c7eb9607dfc2c73cd016b6f208ed58dc1dc213b2b927ef60b3"
+    "pages": 68,
+    "size_bytes": 2291598,
+    "sha256": "7da28ea547ee600219cd66a86045bba617170a03f9c08dfc987bcaa2281073ae"
   },
   {
     "file": "output/pdf/03-ai-workflow.pdf",
-    "pages": 33,
-    "size_bytes": 3655247,
-    "sha256": "fa88c6163842503869cb81f0154bd168ce4e2d30fd7ab4602554197b5617d38d"
+    "pages": 34,
+    "size_bytes": 3672901,
+    "sha256": "5e0ca047c9f4913eec0a50d6b17f0ddfcb4d9d9f8b613eae033fa900a63e2980"
   },
   {
     "file": "output/pdf/04-algorithms.pdf",
-    "pages": 50,
-    "size_bytes": 2882971,
-    "sha256": "f3da19b95d103e2f6a952cc27036c5b1eda0ea67091796d3c296981ebebd6803"
+    "pages": 57,
+    "size_bytes": 2050611,
+    "sha256": "216c22c6160c86481e6e5a28955cddb26c6847217c4b9cc4161b096399414ddc"
   },
   {
     "file": "output/pdf/05-graphs.pdf",
-    "pages": 67,
-    "size_bytes": 1470813,
-    "sha256": "89563cee6246d9f2e588801295449b991a20636505dc4c5fcfc80cb5874666e9"
+    "pages": 60,
+    "size_bytes": 1436469,
+    "sha256": "736ccc965b7e15d614e2929f78a306d48e7b6fb74043cf95001620e9611b1fbd"
   },
   {
     "file": "output/pdf/06-route-project.pdf",
-    "pages": 27,
-    "size_bytes": 788563,
-    "sha256": "2cc838ea4d9b7270e7facd586bbba87ca18822f7c21b26b4089bf2360f12fad1"
+    "pages": 29,
+    "size_bytes": 813909,
+    "sha256": "348f743c92f05568f6e3d8fccebe8ef872c75c92deb8a6fe3348a01ad568c0ed"
   },
   {
     "file": "output/pdf/07-review.pdf",
-    "pages": 28,
-    "size_bytes": 848984,
-    "sha256": "b0d307285a5a4ddb54e1e21d0d42b42441760280b719c8e5ad2822da61281693"
+    "pages": 31,
+    "size_bytes": 869942,
+    "sha256": "3babc48dc8e6c30f83fc48e0a1f5dc5c040841dce5ac39fdefaf7c05dbca6eb6"
   },
   {
     "file": "output/pdf/08-calculator.pdf",
-    "pages": 43,
-    "size_bytes": 2126184,
-    "sha256": "7346598721a20b3409fc4307812fff56ba93560d62c1c85a311116974c773caa"
+    "pages": 46,
+    "size_bytes": 2154893,
+    "sha256": "52f48b81c2e3bd3bfa2ce7097b3f714ed814bcc825b00923ff600c717073cce6"
   },
   {
     "file": "output/pdf/09-lisp-arithmetic.pdf",
-    "pages": 31,
-    "size_bytes": 1340552,
-    "sha256": "26da19c7dd7b0604ca88b008cb10ab1bcd8389afa49ab22e04a61d6fe5c63b07"
+    "pages": 34,
+    "size_bytes": 1374667,
+    "sha256": "f2b24315cbb77f4b63d513b411ac4b26e73922c509dd951d8fe4dd2b0d497971"
   },
   {
     "file": "output/pdf/10-lisp-functions.pdf",
-    "pages": 42,
-    "size_bytes": 1493368,
-    "sha256": "401f9d5dbbe9a08e4cce4b87c28e841b2daa0708c7c396b37dda2eb5a34c7a0d"
-  },
-  {
-    "file": "output/pdf/11-lisp-scripts.pdf",
-    "pages": 39,
-    "size_bytes": 817667,
-    "sha256": "ea4edba410bed79f699733eaa7764857097e5bbb93d6b15d7b96b3752237ca89"
-  },
-  {
-    "file": "output/pdf/12-meta-evaluator.pdf",
-    "pages": 41,
-    "size_bytes": 1598519,
-    "sha256": "d3944b0489c01358e5e65910cd2567e2e342c91d0ac0638d6d4596781d53c1ce"
-  },
-  {
-    "file": "output/pdf/13-language-review.pdf",
-    "pages": 30,
-    "size_bytes": 1586390,
-    "sha256": "3e25c7698ca77eb9af137fbe95d18e6289b43e55627f8fb749a4ff93df0441c7"
-  },
-  {
-    "file": "output/pdf/14-selfhosting.pdf",
     "pages": 47,
-    "size_bytes": 3141008,
-    "sha256": "a5626cac1325af88d5d705e18baa2e889b2aa75fc40d953d74675e23806ab0ee"
-  },
-  {
-    "file": "output/pdf/15-showcase.pdf",
-    "pages": 30,
-    "size_bytes": 1693990,
-    "sha256": "b64abf64f974a10a3f3e0fb5f60cd78332be099d7d345d8e38f3e5cf5e709e86"
+    "size_bytes": 1540110,
+    "sha256": "13e8c9034aee6346bb6baa7a634830fd83ce55f2cf6a73d975b96b3eec7f613b"
   },
   {
     "file": "output/pdf/instructor-notes.pdf",
-    "pages": 43,
-    "size_bytes": 2616781,
-    "sha256": "66eba087ef6be40bf9791993899fea05238305ce6b635319b8c1f051d65e19ca"
+    "pages": 50,
+    "size_bytes": 5746741,
+    "sha256": "b5fd9e366c0a9c226487377791a3d5740dcbb89800797fc8b912f4b56935b6c0"
   },
   {
     "file": "output/pdf/student-workbook.pdf",
-    "pages": 64,
-    "size_bytes": 4373645,
-    "sha256": "24647a9d5090d2d4731908feb0cdde29e786c7e2087d20b9e95b9b4cfbeab5dd"
+    "pages": 76,
+    "size_bytes": 6009370,
+    "sha256": "2b9bbf3cb5accbc002e3214811d4bd2be296ce188bedc56e6395facfca555997"
+  },
+  {
+    "file": "output/pdf/11-tree-calculator.pdf",
+    "pages": 62,
+    "size_bytes": 992052,
+    "sha256": "1452a8b12e3b3642c9bded4177fbef5ac1ace7b975d9d3b219f84c4ea0ccaff2"
+  },
+  {
+    "file": "output/pdf/12-data-structures.pdf",
+    "pages": 49,
+    "size_bytes": 835686,
+    "sha256": "fa4b2232fdb3d1397b950d7c7ce8560013ccb1c8258efca91099f128acae7413"
+  },
+  {
+    "file": "output/pdf/13-lisp-reader.pdf",
+    "pages": 49,
+    "size_bytes": 518787,
+    "sha256": "97e7896b9c16593c41a7b06caa687e55839d28e9dbd6453f418d239e5c7abcb6"
+  },
+  {
+    "file": "output/pdf/14-lisp-interpreter.pdf",
+    "pages": 51,
+    "size_bytes": 731644,
+    "sha256": "6116dc51ea2002b9391b74615e721ec8dea70d4cf43402c5f45a85024ec34fb0"
+  },
+  {
+    "file": "output/pdf/15-lisp-final.pdf",
+    "pages": 30,
+    "size_bytes": 482727,
+    "sha256": "7cb79beb115d62611c04cdbf8137415fc7bd13b36132b055fc381852336d84bc"
   }
 ]

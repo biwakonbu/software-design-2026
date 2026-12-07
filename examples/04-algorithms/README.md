@@ -14,7 +14,7 @@ python3 examples/04-algorithms/trees.py
 | `memory_complexity.py` | メモリのbytes、O(1)/O(log n)/O(n)/O(n log n)/O(n²)の成長比較 |
 | `containers.py` | listスタックのLIFO、dequeキューのFIFO、deque両端操作 |
 | `sorting_search.py` | 挿入ソート、マージソート、線形探索、全探索、二分探索 |
-| `trees.py` | 木の親子構造、DFS前順、BFSレベル順 |
+| `trees.py` | 木の親子構造、DFS（行きがけ順、preorder）、BFS（根に近い深さの順） |
 
 ## メモリと計算量
 
@@ -40,7 +40,7 @@ python3 examples/04-algorithms/trees.py
 
 ## 木のDFS/BFS
 
-デモの木は`A → B(D,E), C(F)`。DFSは`A B D E C F`、BFSは`A B C D E F`です。全ノード数をVとして両者O(V)。DFSの再帰呼び出しは木の高さhに比例し、非常に深い木ではPythonの再帰上限に達します。BFSのキューは最大幅に比例します。どちらも戻り値リストのO(V)を別に持ちます。
+デモの木は`A → B(D,E), C(F)`。DFS（行きがけ順）は`A B D E C F`、BFSは`A B C D E F`です。頂点の数をnとして、どちらも各頂点を1回ずつ訪ねるのでO(n)。深さ・高さは辺の数で数えます（この木の高さは2）。DFSで同時に積まれる再帰呼び出しは、高さhの木で最大h+1個です。非常に深い木ではPythonの再帰上限に達します。BFSのキューは最大幅に比例します。どちらも戻り値リストのO(n)を別に持ちます。
 
 `Node`は閉路・共有子を持たない木を前提とし、空の木`None`には空リストを返します。閉路を許すグラフでは訪問済み管理が必要で、第5回の実装へ進みます。
 

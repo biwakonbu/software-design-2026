@@ -4,7 +4,7 @@
     "prediction": "`(define width (+ 2 3))` を評価したとき、REPL に表示される値を予想してください。",
     "verification": "幾何: flow の最終区間は 80/80。args[0] のラベル矩形は 185..318×192..228、そのまま返す は 499..681×253..289 で、どちらもノード・他の線・群見出しと交わらない。値: define 分岐の env[args[0]] = self.evaluate(args[1]); return args[0] と一致する。observations どおり (define width (+ 2 3)) → width、width → 5。",
     "new_title": "define は右辺だけ評価",
-    "explanation": "define は名前を探さず、右辺の値だけを G に登録して名前を返します。",
+    "explanation": "define は名前を探さず、右辺の値だけを現在の環境（この例では G）に登録して名前を返します。",
     "footer_check": "別入力: `height` を評価 → `(define height 3)` → 再評価して比べます。",
     "viewBox": "0 0 1180 400",
     "nodes": [
@@ -873,7 +873,7 @@
   },
   {
     "new_title": "fact 2 の下降と共通の G",
-    "explanation": "呼出しごとに別の n の環境を作り、どれも外側の G で fact を探します。",
+    "explanation": "呼出しごとに別の n の環境を作り、外側はどれも G です。n=2 と n=1 の本文は G の fact を探し、n=0 の本文は再帰せずに 1 を返します。",
     "footer_check": "確認: learning_trace.py fact の call 行と、この図の順を照合します。",
     "viewBox": "0 0 1180 370",
     "nodes": [
@@ -911,7 +911,7 @@
         "w": 1140,
         "h": 100,
         "label": "G: fact の定義",
-        "detail": "どの呼出しも fact をここで探す"
+        "detail": "n=2, 1 の本文が fact をここで探す"
       }
     ],
     "groups": [],

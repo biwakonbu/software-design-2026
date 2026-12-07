@@ -1,6 +1,6 @@
 # 第10回: 変数と関数
 
-このフォルダだけで実行できます。Python 3.12 以上、標準ライブラリのみを使います。Python を host にすること、この Lisp 方言の構文・真偽値・組み込み関数は**教材で選んだ設計**です。2026年シラバスが特定の処理系や方言を指定しているわけではありません。
+このフォルダだけで実行できます。Python 3.12 以上、標準ライブラリのみを使います。Python を host にすること、この Lisp 方言の構文・真偽値・組み込み関数は**教材で選んだ設計**です。2026年シラバスが特定の処理系や方言を指定しているわけではありません。この方言は「第09〜10回の教材方言」で、第13回から作る `mylisp.py`（`setq`・`defun`・`t`/`nil`）とは別物です。対応は第10回の講義の「第13回からの Lisp との対応」にまとめています。
 
 ## 実行
 
@@ -26,7 +26,7 @@ python3 examples/10-lisp-functions/starter.py --eval '(square 5)'
 - LispError も lisp から import する。
 - 正常値とエラーを確認する。
 
-この square は host の拡張で、meta 利用者環境には自動登録されません。
+この square は、四則と同じ組込みの登録表に Python 側（host）で1件足す拡張です。
 
 ## 機能と境界
 
@@ -52,7 +52,7 @@ python3 examples/10-lisp-functions/starter.py --eval '(square 5)'
   (define add10 (make-adder 10))
   (add10 3)) ; => 13
 ```
-この段階の execute は一つのフォーム。複数の処理は begin に入れます。文字列の評価、list 操作、script CLI は第11回で導入します。
+この段階の execute は一つのフォーム。複数の処理は begin に入れます。文字列の評価、list 操作、script CLI は第09〜10回の範囲外です。ファイルの式を順に実行する処理系は、第13回からの `mylisp.py` で作ります。
 
 ## 検証
 

@@ -5,7 +5,7 @@ Python 3.12 以上と標準ライブラリだけを使います。Python の利�
     python3 examples/08-calculator/calculator.py --eval '2 + 3 * (4 - 1)'
     python3 examples/08-calculator/starter.py
 
-最初のコマンドの期待値は 11 です。starter は 2 + 3 * 4 の AST と値を表示します。
+最初のコマンドの期待値は 11 です。先頭が - の式は --eval='-3*2' のように = でつなぎます。--eval '-3*2' は Python 3.13 までは CLI の引数エラー（終了コード 2）です。どの版でも = でつなげば確実です。starter は 2 + 3 * 4 の AST と値を表示します。
 
 tokenize → parse → AST → evaluate の段階を分けています。
 
@@ -26,7 +26,7 @@ tokenize → parse → AST → evaluate の段階を分けています。
 starter.py 自体には未実装の TODO はありません。作業の進め方は次のどちらかです。
 
 - 実装コース: 自分の tokenizer/parser/evaluator を作ります。
-- 拡張コース: calculator.py を別にコピーし、その tokenize・Parser・evaluate を変更します。
+- 拡張コース: calculator.py の tokenize・Parser・evaluate はそのまま利用し、自分の検査・表示・テストを追加します。作業用に別フォルダへコピーする場合は、starter.py が calculator.py を import するので、2つのファイルを同じフォルダに置きます。
 
 どちらのコースでも、同じ入出力とエラー段階を説明してください。完成 reference と、提出する実装・拡張を区別してください。
 

@@ -12,6 +12,8 @@
 |test_highest.py|`adda5f8445eb53b780be5287cef3da0abf32bc94e13137c13a210476c5842b5f`|
 |verify.py|`b089ad4c4d21b7560ac81d3519a135a501855fe309e52d85852865987de70198`|
 
+2026年12月の改訂で、リポジトリの `examples/03-ai-workflow/verify.py` に「戻り値が整数で `0 <= result < len(values)`」の検査を足しました。公開Gistの `verify.py` はまだ更新前（上のSHA）のままで、負の添字を返す誤りを通してしまいます。Gistを更新したら、このSHAを読み戻した値に書き換えてください。
+
 以下は公開READMEと同じ内容です。
 
 ---

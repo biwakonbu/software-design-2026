@@ -169,6 +169,6 @@ render-pdfs.pyはPopplerのpdftoppmを使い、全ページをtmp/pdf-qaへ出�
 
 ## 図解と公開サンプル
 
-第02〜15回の授業スライドに説明図のPNG 26枚と、説明用のスライド27ページを追加しました（[説明図の第二次改訂](docs/visual-explanation-v2.md)）。第11回以降の方針転換では、第11〜15回の解説図10枚を追加しました（[図の生成と照合値](docs/illustrations.md)）。配布PDFは、授業スライド14冊・623ページ、自習演習72ページ、教師用補足49ページの全16冊・744ページです。図のカードや名札などは説明模型で、実際のメモリ配置や番地を表すものではありません。図・コード・実行結果は同じ例で照合しています。[概念と図解の対応](docs/visual-learning-map.md)、[各回の完成記録](docs/course-rollout.md)、[検証済み公開Gist](docs/gist-samples.md)も参照してください。提出・採点・受入例と、必須・発展の区分は変更していません。
+第02〜15回の授業スライドに説明図のPNG 26枚と、説明用のスライド27ページを追加しました（[説明図の第二次改訂](docs/visual-explanation-v2.md)）。第11回以降の方針転換では、第11〜15回の解説図10枚を追加しました（[図の生成と照合値](docs/illustrations.md)）。2026年12月には、Codex・agy・Fableのレビューと学生役の通読検査をもとに、第02〜10回の説明の順序・用語・誤りを見直しました。配布PDFは、授業スライド14冊・647ページ、自習演習76ページ、教師用補足50ページの全16冊・773ページです。図のカードや名札などは説明模型で、実際のメモリ配置や番地を表すものではありません。図・コード・実行結果は同じ例で照合しています。[概念と図解の対応](docs/visual-learning-map.md)、[各回の完成記録](docs/course-rollout.md)、[検証済み公開Gist](docs/gist-samples.md)も参照してください。提出・採点・受入例と、必須・発展の区分は変更していません。
 
 ローカルでは、Python 3.12.13と3.14.7で回帰テスト・互換fixture・共通runnerが合格し、PDF検証も合格しています。授業図解を確定したcommit 5a6de3cの遠隔CIでは、Python 3.12と3.14のexamplesが成功しました。exportsは依存監査（`npm audit --audit-level=low`）で失敗しています。原因はSlidev側の既存依存にある既知のadvisoryで、同じログにはbraces・KaTeX・sprintf-jsなどが含まれます（監査表示は17 vulnerabilities）。これはPDF検証の合格とは別の結果として扱い、依存と監査gateは変えずに残しています。

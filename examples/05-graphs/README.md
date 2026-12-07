@@ -1,20 +1,20 @@
 # 第5回: グラフの隣接リスト
 
-Python 3.12以上で、ルートから`python3 examples/05-graphs/graphs.py`を実行します。頂点は架空のID、辺は接続を表します。`dict[str, list[str]]`で全頂点をキーに持ち、孤立点は空リストです。
+Python 3.12以上で、ルートから`python3 examples/05-graphs/graphs.py`を実行します。頂点は架空のID、辺は接続を表します。`dict[str, list[str]]`で全頂点をキーに持ち、孤立頂点は空リストです。
 
-デモはA–B–D、A–C–Dの閉路と孤立点X。BFSは`A B C D`、DFSは`A B D C`、AからDの最短経路は`[A,B,D]`です。同じ長さの経路が複数なら隣接リストの順で選びます。接続成分は`[A,B,C,D]`と`[X]`の2つです。
+デモは閉路A–B–D–C–Aと孤立頂点X。BFSは`A B C D`、DFSは`A B D C`、AからDの最短経路は`[A,B,D]`です。同じ長さの経路が複数なら隣接リストの順で選びます。連結成分は`[A,B,C,D]`と`[X]`の2つです（プログラムの出力では「接続成分」と表示します）。
 
 | 関数 | 結果・契約 |
 | --- | --- |
 | `bfs(graph, start)` | 到達可能な頂点を幅優先順に返す |
 | `dfs(graph, start)` | 到達可能な頂点を深さ優先順に返す |
 | `shortest_path(graph, start, goal)` | 辺数最小の経路1つ。到達不能は`None`、同頂点は`[start]` |
-| `connected_components(graph)` | **無向グラフ専用**の接続成分。空グラフは`[]` |
+| `connected_components(graph)` | **無向グラフ専用**の連結成分。空グラフは`[]` |
 | `validate_graph(graph, undirected=False)` | 全隣接先が定義済みか検査。指定時は逆向き辺も検査 |
 
-未知の始点/終点、未定義の隣接先は`ValueError`。無向グラフは両方向を記述します。DFS/BFSは訪問済み管理があるので閉路、自分への辺、重複辺でも終了します。BFSはキューへ追加した時点で訪問済みにし、`previous`で前の頂点を記録して逆向きに経路を復元します。
+未知の始点/終点、未定義の隣接先は`ValueError`。無向グラフは両方向を記述します。DFS/BFSは印（BFSは発見済み、DFSは訪問済み）を付けるので閉路、自分への辺、重複辺でも終了します。BFSはキューへ追加した時点で発見済みにし、`previous`（講義の `parent`）で前の頂点を記録して逆向きに経路を復元します。
 
-隣接リスト上の探索と接続成分列挙はO(V+E)です。訪問記録と戻り値はO(V)です。検査時には逆向き辺の確認用集合が別途O(V+E)必要です。無向辺は隣接リストに2回登場しますが、Big-Oの定数には影響しません。
+隣接リストの項目の総数をLとすると、検査込みの時間は、辞書・集合の操作を平均O(1)とみなしてO(V+L)です。単純無向グラフではL=2Eなので、定数倍を省いてO(V+E)と書きます。同じ隣接先を重複して書いた入力では、Lが辺の数より大きくなり、その分だけ手間も増えます。発見済みの記録と戻り値はO(V)、検査時の逆向き辺の確認用集合はO(V+L)の追加領域を使います。
 
 有向グラフの`bfs`/`dfs`/`shortest_path`は矢印の向きにだけ移動します。A→BがあってもB→Aは保証されず、有向グラフの強連結・弱連結はこの`connected_components`の対象外です。
 
@@ -24,7 +24,7 @@ Python 3.12以上で、ルートから`python3 examples/05-graphs/graphs.py`を�
 
 ## 自習ガイド：コードを読む順番と期待値
 
-講義第05回の追加頁と同じ順で、このフォルダのコードを自分で追うための補足です。実行するのは冒頭と同じ `python3 examples/05-graphs/graphs.py` だけです。
+講義第05回と同じ題材で、このフォルダのコードを自分で追うための補足です。講義から外した `connected_components` と `validate_graph` の説明も、この節に置きます。実行するのは冒頭と同じ `python3 examples/05-graphs/graphs.py` だけです。
 
 ### 読む順番
 
@@ -42,10 +42,10 @@ Python 3.12以上で、ルートから`python3 examples/05-graphs/graphs.py`を�
 
 | 役割 | 講義スライド | graphs.py |
 | --- | --- | --- |
-| 直前の頂点の辞書 | `parent` | `previous` |
-| 取り出した頂点 | `node` | `vertex` |
-| 復元中に今いる頂点 | `node` | `cursor` |
-| 逆順にする | `path.reverse()` | `path[::-1]` |
+| 前の頂点の辞書 | `parent` | `previous` |
+| 逆順にする | `path.reverse()`（その場で逆順） | `path[::-1]`（逆順の新しいリスト） |
+
+取り出した頂点 `vertex`、復元中に今いる頂点 `cursor` は、講義と同じ名前です。
 
 ### 実行したときの出力
 
@@ -57,7 +57,7 @@ A→D 最短経路: ['A', 'B', 'D']
 有向グラフは辺の向きに従う。重み付き最小費用にはこのBFSを使わない。
 ```
 
-BFSの `['A', 'B', 'C', 'D']` は取り出した順で、経路ではありません。BとCの間に辺がないからです。接続成分は、講義の連結成分と同じ意味です。
+BFSの `['A', 'B', 'C', 'D']` は取り出した順で、経路ではありません。BとCの間に辺がないからです。出力の「接続成分」は、講義の連結成分と同じ意味です。
 
 ### 境界の呼出しと期待値
 
@@ -84,6 +84,22 @@ BFSの `['A', 'B', 'C', 'D']` は取り出した順で、経路ではありま�
 
 表の有向データには逆辺がないため、`connected_components` の検査で `ValueError` になります。
 
+### connected_components の手順
+
+`unseen = set(graph)` で全頂点を「まだどの成分にも入っていない」状態にし、`for vertex in graph` で辞書の挿入順 A, B, C, D, X に回ります。順序を持たない `unseen` を回さないので、結果の順が決まります。
+
+| vertex | 判断 | 処理後の unseen |
+| --- | --- | --- |
+| A | 未所属。`_bfs` が `['A', 'B', 'C', 'D']` | {X} |
+| B, C, D | 所属済みなので飛ばす | {X} |
+| X | 未所属。`_bfs` が `['X']` | 空の集合 |
+
+`_bfs` が返す到達頂点のリストを1成分として追加し、`difference_update` で `unseen` から除きます。先頭の `_` は、モジュール内部の補助関数という命名の慣習です。検査（`validate_graph(graph, undirected=True)`）は最初の1回だけです。
+
+### validate_graph の検査
+
+`graph.items()` で頂点と隣接リストの組を順に読み、隣接先がキーにない名前なら `ValueError` にします。`*,` より後ろの `undirected` は、名前を付けて渡す引数（キーワード専用引数）です。`undirected=True` のときは、`adjacency_sets`（各隣接リストを set にした写し）で逆向きの辺があるかも調べます。
+
 ### 追加領域の補足
 
-`validate_graph` は `undirected=False` のときも、最初に `adjacency_sets` を作ります。そのため、すべての公開関数が O(V + E) の追加領域を使います。探索本体の `queue`・`previous`・`visited` は O(V) です。`dfs` の `stack` には同じ頂点の候補が重複して入るので、O(V) に収まるとは限りません。
+`validate_graph` は `undirected=False` のときも、最初に `adjacency_sets` を作ります。そのため、すべての公開関数が O(V + L) の追加領域を使います（単純無向グラフでは O(V + E)）。探索本体の `queue`・`previous`・`visited` は O(V) です。`dfs` の `stack` には同じ頂点の候補が重複して入るので、O(V) に収まるとは限りません。

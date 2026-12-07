@@ -196,7 +196,7 @@
   },
   {
     "anchor": "ASTを評価する",
-    "prediction": "`2+3*4` の評価で、evaluate が最初に値を返すノードを予想してください。",
+    "prediction": "`2+3*4` の評価で、evaluate が最初に値を返す頂点を予想してください。",
     "new_title": "evaluate の帰り道",
     "explanation": "左の子、右の子の順に値を求め、そろってから親の演算を適用します。",
     "viewBox": "0 0 1180 400",
@@ -366,7 +366,7 @@
         ]
       }
     ],
-    "footer_check": "別入力: `(2+3)*4` で、最初に値を返すノードと根の計算を書いてから実行します。",
+    "footer_check": "別入力: `(2+3)*4` で、最初に値を返す頂点と根の計算を書いてから実行します。",
     "verification": "evaluate の left, right = evaluate(node.left), evaluate(node.right) と一致(左が先)。calculate('2+3*4') は 14.0、CLI は 14。'(2+3)*4' は 20 (Codex実行照合)"
   },
   {

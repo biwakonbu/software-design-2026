@@ -11,7 +11,7 @@ def verify() -> int:
         for target in range(-1, 2 * size + 1):
             result = corrected(values, target)
             if target in values:
-                assert result is not None and values[result] == target
+                assert type(result) is int and 0 <= result < len(values) and values[result] == target
             else:
                 assert result is None
             checked += 1

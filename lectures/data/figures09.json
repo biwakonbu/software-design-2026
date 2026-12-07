@@ -164,7 +164,7 @@
     "anchor": "演算の評価",
     "prediction": "`+` の検索と `(* 2 3)` の計算は、どちらが先に起こるか予想してください。",
     "new_title": "先頭→引数→適用の順",
-    "explanation": "先頭を環境で探し、引数を左から評価してから Builtin を呼びます。",
+    "explanation": "先頭の `+` を名前の表で引き、引数を左から評価してから、組込み演算（Builtin）を呼びます。",
     "viewBox": "0 0 1180 400",
     "nodes": [
       {
@@ -209,7 +209,7 @@
         "y": 300,
         "w": 1160,
         "h": 80,
-        "label": "大域Env: + - * / → Builtin",
+        "label": "名前の表: + - * / → Builtin",
         "detail": ""
       }
     ],
@@ -318,7 +318,7 @@
         ]
       }
     ],
-    "footer_check": "別入力: `(- 10 2 3)` の評価順と値を同じ4コマで書き、実行の 5 と照合します。",
+    "footer_check": "別入力: `(- 10 2)` の評価順と値を同じ4コマで書き、実行の 8 と照合します。",
     "verification": "Interpreter.evaluate(STAGE 9): function = self.evaluate(head) → values = [...] → self.call と一致。--eval '(+ 1 (* 2 3))' で 7、'(- 10 2 3)' で 5 (Codex実行照合)"
   },
   {

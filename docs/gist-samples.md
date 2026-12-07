@@ -10,9 +10,9 @@
 |highest.py|`58c336f6f0780adc3e64691f12163d7ff9a2726991e806b1874d135e1f72e75f`|
 |test_contract.py|`16b44ce9bcfd5543faa3efbeae46445b39f21f38bdafedbea39a875055110b5e`|
 |test_highest.py|`adda5f8445eb53b780be5287cef3da0abf32bc94e13137c13a210476c5842b5f`|
-|verify.py|`b089ad4c4d21b7560ac81d3519a135a501855fe309e52d85852865987de70198`|
+|verify.py|`56c653790f699ae1ff910a0f94e7f12dfa50e38dc507cbbe936066e3ef2cd671`|
 
-2026年12月の改訂で、リポジトリの `examples/03-ai-workflow/verify.py` に「戻り値が整数で `0 <= result < len(values)`」の検査を足しました。公開Gistの `verify.py` はまだ更新前（上のSHA）のままで、負の添字を返す誤りを通してしまいます。Gistを更新したら、このSHAを読み戻した値に書き換えてください。
+2026年12月の改訂で、`verify.py` に「戻り値が整数で `0 <= result < len(values)`」の検査を足し、公開Gistも同じIDで更新しました。GitHubから読み戻したSHAが上の値と一致し、Gistの7ファイル構成で `python3.12 verify.py`（272ケース）と `test_contract`・`test_highest` が通ることを確認しています。
 
 以下は公開READMEと同じ内容です。
 

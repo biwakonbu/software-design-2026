@@ -14,14 +14,14 @@
   {
     "file": "output/pdf/04-algorithms.pdf",
     "pages": 57,
-    "size_bytes": 2050611,
-    "sha256": "216c22c6160c86481e6e5a28955cddb26c6847217c4b9cc4161b096399414ddc"
+    "size_bytes": 2050781,
+    "sha256": "4bed9796e58a76ed70db0c3d392f620afb76ae562d7a6e266f158354b1aebe9b"
   },
   {
     "file": "output/pdf/05-graphs.pdf",
     "pages": 60,
-    "size_bytes": 1436469,
-    "sha256": "736ccc965b7e15d614e2929f78a306d48e7b6fb74043cf95001620e9611b1fbd"
+    "size_bytes": 1437923,
+    "sha256": "50be606390ff9b455e7754a5d4ffee8a9fececf1c56c2ad96503f4444a92910a"
   },
   {
     "file": "output/pdf/06-route-project.pdf",
@@ -56,14 +56,14 @@
   {
     "file": "output/pdf/instructor-notes.pdf",
     "pages": 50,
-    "size_bytes": 5746741,
-    "sha256": "b5fd9e366c0a9c226487377791a3d5740dcbb89800797fc8b912f4b56935b6c0"
+    "size_bytes": 5746964,
+    "sha256": "a8867942f461b10562e8df6a8c338467282d6c3e73fbade61157d9c3e3c29b6b"
   },
   {
     "file": "output/pdf/student-workbook.pdf",
     "pages": 76,
-    "size_bytes": 6009370,
-    "sha256": "2b9bbf3cb5accbc002e3214811d4bd2be296ce188bedc56e6395facfca555997"
+    "size_bytes": 6009380,
+    "sha256": "1f44ae48ecfecab372c62b6a89e1dfc9204a1bf592593396db422390882ad605"
   },
   {
     "file": "output/pdf/11-tree-calculator.pdf",

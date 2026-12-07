@@ -236,28 +236,28 @@ def fig_12_recursion_count():
 # ----------------------------------------------------------------------
 
 def fig_13_parse_stack():
-    s = Svg()
-    s.text(600, 34, "(+ 1 (* 2 3)) を読む：スタックの一番上が「今作っているリスト」", size=26, color=NAVY, weight=700)
+    s = Svg(1200, 400)
+    s.text(600, 30, "(+ 1 (* 2 3)) を読む：スタックの一番上が「今作っているリスト」", size=26, color=NAVY, weight=700)
     steps = [
         ("最初", ["[ ]"]),
         ("( を読んだ", ["[ ]", "[ ]"]),
         ("+ 1 を読んだ", ["[ ]", "[+, 1]"]),
         ("( * 2 3", ["[ ]", "[+, 1]", "[*, 2, 3]"]),
-        (") で閉じた", ["[ ]", "[+, 1, [*, 2, 3]]"]),
-        (") で閉じた", ["[[+, 1, [*, 2, 3]]]"]),
+        (") で閉じた", ["[ ]", "[+,1,[*,2,3]]"]),
+        (") で閉じた", ["[[+,1,[*,2,3]]]"]),
     ]
-    cw = 190
+    cw = 194
     for i, (label, stack) in enumerate(steps):
-        x = 15 + i * (cw + 5)
-        s.text(x + cw / 2, 86, label, size=20, weight=700, color=ORANGE if ")" in label else TEAL)
+        x = 6 + i * (cw + 4)
+        s.text(x + cw / 2, 78, label, size=21, weight=700, color=ORANGE if ")" in label else TEAL)
         for j, item in enumerate(stack):
-            y = 470 - j * 82
+            y = 276 - j * 80
             top = j == len(stack) - 1
-            s.box(x + 5, y, cw - 10, 66, fill=ORANGE_L if top else LIGHT, stroke=ORANGE if top else NAVY, sw=2.5 if top else 1.8)
-            size = 19 if len(item) < 14 else 15
-            s.text(x + cw / 2, y + 33, item, size=size, mono=True)
-        s.line(x + 5, 545, x + cw - 5, 545, color=GRAY, sw=3)
-    s.text(600, 580, "( で新しいリストを積む　/　) で一番上を取り出し、1つ下のリストに入れる", size=21, color=INK, weight=700)
+            s.box(x + 4, y, cw - 8, 66, fill=ORANGE_L if top else LIGHT, stroke=ORANGE if top else NAVY, sw=2.5 if top else 1.8)
+            size = 21 if len(item) < 12 else 16
+            s.text(x + cw / 2, y + 33, item, size=size, mono=True, weight=700 if top else 400)
+        s.line(x + 4, 350, x + cw - 4, 350, color=GRAY, sw=3)
+    s.text(600, 380, "( で新しいリストを積む　/　) で一番上を取り出し、1つ下のリストに入れる", size=21, color=INK, weight=700)
     return s
 
 
@@ -278,9 +278,9 @@ def fig_13_eval_postorder():
         else:
             s.text(x + 52, y + 2, v, size=23, color=ORANGE, weight=700, anchor="start")
     s.box(40, 460, 420, 120, fill="white", stroke=GRAY, sw=1.5)
-    s.text(250, 495, "evaluate(['+', 1, ['*', 2, 3]])", size=19, mono=True)
-    s.text(250, 540, "→ 子を evaluate_args で先に計算", size=20)
-    s.text(250, 570, "→ そろったら arithmetic で親を計算", size=20)
+    s.text(250, 490, "evaluate(['+', 1, ['*', 2, 3]])", size=19, mono=True)
+    s.text(250, 525, "→ 子を evaluate_args で先に計算", size=20)
+    s.text(250, 556, "→ そろったら arithmetic で親を計算", size=20)
     return s
 
 
@@ -303,7 +303,7 @@ def fig_14_env_chain():
         s.text(x + 130, 395, binding, size=22, mono=True)
         s.text(x + 130, 428, "parent: G", size=19, color=GRAY)
         s.path(f"M {x + 130} 330 C {x + 130} 270, 600 260, 600 204", color=TEAL, arrow=True)
-    s.text(600, 300, "parent（外側への矢印）", size=19, color=TEAL)
+    s.text(1060, 270, "parent＝外側への矢印", size=19, color=TEAL, weight=700)
     s.box(60, 480, 1080, 100, fill="white", stroke=GRAY, sw=1.5)
     s.text(600, 510, "n を探す：自分の表にある → それを使う（3つの n は別々）", size=21)
     s.text(600, 548, "fact を探す：自分の表にない → parent をたどって G で見つかる", size=21)

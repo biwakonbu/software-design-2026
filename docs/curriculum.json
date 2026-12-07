@@ -8,9 +8,9 @@
   {"id":"08","title":"電卓の字句・構文・意味解析","example":"08-calculator","pdf":"output/pdf/08-calculator.pdf"},
   {"id":"09","title":"LispのREPLと四則演算","example":"09-lisp-arithmetic","pdf":"output/pdf/09-lisp-arithmetic.pdf"},
   {"id":"10","title":"Lispの変数と関数","example":"10-lisp-functions","pdf":"output/pdf/10-lisp-functions.pdf"},
-  {"id":"11","title":"スクリプト実行とセルフホスティングの準備","example":"11-lisp-scripts","pdf":"output/pdf/11-lisp-scripts.pdf"},
-  {"id":"12","title":"Lispで書く評価器","example":"12-meta-evaluator","pdf":"output/pdf/12-meta-evaluator.pdf"},
-  {"id":"13","title":"処理系の理解とディスカッション","example":"13-language-review","pdf":"output/pdf/13-language-review.pdf"},
-  {"id":"14","title":"LispによるLispの評価とREPL","example":"14-selfhosting","pdf":"output/pdf/14-selfhosting.pdf"},
-  {"id":"15","title":"開発した処理系の講評","example":"15-showcase","pdf":"output/pdf/15-showcase.pdf"}
+  {"id":"11","title":"木とスタックで読み直す電卓","example":"11-tree-calculator","pdf":"output/pdf/11-tree-calculator.pdf"},
+  {"id":"12","title":"データ構造の基礎体力（演習）","example":"12-data-structures","pdf":"output/pdf/12-data-structures.pdf"},
+  {"id":"13","title":"Lispを作る1 読取と四則","example":"13-lisp-reader","pdf":"output/pdf/13-lisp-reader.pdf"},
+  {"id":"14","title":"Lispを作る2 変数・print・if・while","example":"14-lisp-interpreter","pdf":"output/pdf/14-lisp-interpreter.pdf"},
+  {"id":"15","title":"最終課題の仕上げと総括","example":"15-lisp-final","pdf":"output/pdf/15-lisp-final.pdf"}
 ]

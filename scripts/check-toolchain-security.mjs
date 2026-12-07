@@ -100,7 +100,7 @@ try {
       root.remove()
     }
   }, { purifier: new URL(purifierImport[1], base).href, mermaid: new URL(mermaidImport[1], base).href })
-  assert.equal(result.version, '3.4.17')
+  assert.equal(result.version, '3.5.1')
   assert.equal(result.mermaidNodes, 2, 'The externalized Mermaid entry must render a real graph')
   assert.equal(result.detachedHandlerRemoved, true, 'Detached subtrees must be neutralized (GHSA-mrv2-3pqr-j5jr)')
   console.log(JSON.stringify({ mcpRequestsBlocked: 6, monacoPurifier: result.version, mermaidEntry: 'core', detachedSubtreeRegression: 'passed', preview: 'passed' }))
